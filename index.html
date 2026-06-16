@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSON Load Info Parser</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h2>JSON load info parser</h2>
+    <div class="container">
+      <div class="file-input-wrapper">
+        <label for="fileInput" id="fileInputLabel">Choose JSON File</label>
+        <input type="file" id="fileInput" />
+      </div>
+      <div class="load-info-display">
+        <pre id="loadInfoOutput">No file loaded.</pre>
+        <div id="load-info-container" class="request-grid">
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Call IA</h4>
+              <button type="button" class="copy-button" data-target="call_ia">
+                📋<span class="visually-hidden">Copy Call IA JSON</span>
+              </button>
+            </div>
+            <pre id="call_ia-info-container" class="json-output">No data.</pre>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>BNB</h4>
+              <button type="button" class="copy-button" data-target="bnb">
+                📋<span class="visually-hidden">Copy BNB JSON</span>
+              </button>
+            </div>
+            <pre id="bnb-info-container" class="json-output">No data.</pre>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Phoenix</h4>
+              <button type="button" class="copy-button" data-target="phoenix">
+                📋<span class="visually-hidden">Copy Phoenix JSON</span>
+              </button>
+            </div>
+            <pre id="phoenix-info-container" class="json-output">No data.</pre>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>PA</h4>
+              <button type="button" class="copy-button" data-target="pa">
+                📋<span class="visually-hidden">Copy PA JSON</span>
+              </button>
+            </div>
+            <pre id="pa-info-container" class="json-output">No data.</pre>
+          </section>
+        </div>
+      </div>
+    </div>
+    <script src="index.js"></script>
+  </body>
+</html>
