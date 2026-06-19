@@ -5,7 +5,9 @@ const stopWrapper = document.getElementById("stop-info-wrapper");
 const stopToggleButton = document.querySelector(
   '[data-target="stop-info-wrapper"]',
 );
+const loadInfoContainer = document.getElementById("load-info-container");
 const expandAllWrapper = document.getElementById("expand-all-wrapper");
+const expandAllButton = document.querySelector(".expand-all-button");
 const loadBasicInfoContainer = document.getElementById(
   "load-basic-info-container",
 );
@@ -176,7 +178,7 @@ function renderRateInfo(rateInfo) {
   createInfoList(rateInfoContainer, rateInfo, exceptions);
 }
 
-function renderBaseRateSetup(baseRateSetup) {
+function renderBaseRateSetup(baseRateSetup, naive_base_rate_obj) {
   baseRateInfoContainer.innerHTML = "";
   if (!baseRateSetup.length) {
     baseRateInfoContainer.textContent = "No base rate setup available.";
@@ -184,16 +186,25 @@ function renderBaseRateSetup(baseRateSetup) {
   }
 
   baseRateSetup.forEach((setup, index) => {
-    if (setup.output_float == null) {
+    if (
+      setup.output_float == null &&
+      (setup.output_string == null ||
+        setup.output_string === "" ||
+        setup.output_string === "NA" ||
+        setup.output_string.toLowerCase() === "none")
+    ) {
       return;
     }
     const title = `${setup.type || "Unknown type"} / ${setup.subtype || "Unknown subtype"}`;
     const bodyHtml = `
       <div class="info-list">
-        <div>Output String: ${setup.output_string ?? "-"}</div>
-        <div>Output Float: ${setup.output_float ?? "-"}</div>
+      <div>
+        <span class="field-key">Output String: </span><span class="field-value">${setup.output_string ?? "-"}</span></div>
+        <div>
+        <span class="field-key">Output Float: </span><span class="field-value"> ${setup.output_float ?? "-"}</span></div>
       </div>
     `;
+
     baseRateInfoContainer.insertAdjacentHTML(
       "beforeend",
       createAccordionItem(title, bodyHtml, index),
@@ -251,12 +262,28 @@ function loadContent(content) {
   const baseRateSetup = content.shipment_details.base_rate_setup || [];
   const pricingTrace = content.shipment_details.pricing_trace || [];
 
+  const naive_base_rate_obj = content.shipment_details.pricing_trace.find(
+    (trace) => trace.type === "naive_base_rate",
+  );
+  console.log("naive_base_rate_obj", naive_base_rate_obj);
   renderRequestContainers(content);
   renderLoadInfo(loadInfo, stopsInfo);
   renderRateInfo(rateInfo);
-  renderBaseRateSetup(baseRateSetup);
+  renderBaseRateSetup(baseRateSetup, naive_base_rate_obj);
   renderPricingTrace(pricingTrace);
   setStatus("File loaded successfully.");
+  showPanelsOnLoad();
+}
+
+function showPanelsOnLoad() {
+  if (loadInfoContainer) {
+    loadInfoContainer.classList.remove("hidden");
+  }
+
+  if (stopWrapper && stopToggleButton) {
+    stopWrapper.classList.add("hidden");
+    stopToggleButton.textContent = "Show stops";
+  }
 }
 
 function parseFile(file) {
@@ -341,11 +368,15 @@ document.addEventListener("click", (event) => {
         : "Expand All";
     }
     expandablePanels.forEach((panel) => {
-      console.log(panel);
       const index = panel.closest(".accordion-summary").dataset.accordionIndex;
       const targetPanel = document.getElementById(`accordion-panel-${index}`);
       if (targetPanel) {
-        targetPanel.classList.toggle("open");
+        if (expandAllButton.classList.contains("open")) {
+          targetPanel.classList.add("open");
+        } else {
+          targetPanel.classList.remove("open");
+        }
+
         const toggleText = panel
           .closest(".accordion-summary")
           .querySelector(".accordion-toggle");
@@ -359,4 +390,4 @@ document.addEventListener("click", (event) => {
   }
 });
 
-fetchDefaultJson();
+// fetchDefaultJson();

@@ -9,17 +9,22 @@
   <body>
     <div class="page-shell">
       <header class="page-header">
-        <h2>JSON load info parser</h2>
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">JSON Inspector</p>
+            <h1>Load Info Parser</h1>
+          </div>
+          <div class="action-row">
+            <label for="fileInput" id="fileInputLabel">Upload JSON</label>
+            <input type="file" id="fileInput" accept="application/json" />
+          </div>
+        </div>
       </header>
       <main class="container">
-        <div class="file-input-wrapper">
-          <label for="fileInput" id="fileInputLabel">Choose JSON File</label>
-          <input type="file" id="fileInput" accept="application/json" />
-        </div>
         <div class="status-row">
           <span id="loadInfoOutput">No file loaded.</span>
         </div>
-        <div id="load-info-container" class="request-grid">
+        <div id="load-info-container" class="request-grid hidden">
           <section class="request-card">
             <div class="request-header">
               <h4>Load info</h4>
@@ -57,12 +62,12 @@
             <div class="request-header">
               <h4>Base rate setup</h4>
               <button
-                  type="button"
-                  class="expand-all-button"
-                  data-target="expand-all-wrapper"
-                >
-                  Expand all
-                </button>
+                type="button"
+                class="expand-all-button"
+                data-target="expand-all-wrapper"
+              >
+                Expand all
+              </button>
             </div>
             <div id="base-rate-info-container" class="info-output">
               No data.
@@ -108,7 +113,7 @@
                 📋<span class="visually-hidden">Copy PA JSON</span>
               </button>
             </div>
-            <div id="pa-info-container" class="info-output">No data.</pre>
+            <div id="pa-info-container" class="info-output">No data.</div>
           </section>
         </div>
       </main>
