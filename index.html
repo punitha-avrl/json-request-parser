@@ -7,15 +7,66 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h2>JSON load info parser</h2>
-    <div class="container">
-      <div class="file-input-wrapper">
-        <label for="fileInput" id="fileInputLabel">Choose JSON File</label>
-        <input type="file" id="fileInput" />
-      </div>
-      <div class="load-info-display">
-        <pre id="loadInfoOutput">No file loaded.</pre>
+    <div class="page-shell">
+      <header class="page-header">
+        <h2>JSON load info parser</h2>
+      </header>
+      <main class="container">
+        <div class="file-input-wrapper">
+          <label for="fileInput" id="fileInputLabel">Choose JSON File</label>
+          <input type="file" id="fileInput" accept="application/json" />
+        </div>
+        <div class="status-row">
+          <span id="loadInfoOutput">No file loaded.</span>
+        </div>
         <div id="load-info-container" class="request-grid">
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Load info</h4>
+            </div>
+            <div id="load-basic-info-container" class="info-output info-list">
+              No data.
+            </div>
+            <div class="summary-row">
+              <div class="stop-summary">
+                <div id="stop-count" class="info-summary">Stops: 0</div>
+                <button
+                  type="button"
+                  class="toggle-button"
+                  data-target="stop-info-wrapper"
+                >
+                  Show stops
+                </button>
+              </div>
+            </div>
+            <div id="stop-info-wrapper" class="expandable hidden">
+              <div id="stop-info-container" class="info-output stop-list">
+                No data.
+              </div>
+            </div>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Rate info</h4>
+            </div>
+            <div id="rate-info-container" class="info-output info-list">
+              No data.
+            </div>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Base rate setup</h4>
+            </div>
+            <div id="base-rate-info-container" class="info-output">
+              No data.
+            </div>
+          </section>
+          <section class="request-card">
+            <div class="request-header">
+              <h4>Pricing traces</h4>
+            </div>
+            <div id="pricing-traces-list" class="info-output">No data.</div>
+          </section>
           <section class="request-card">
             <div class="request-header">
               <h4>Call IA</h4>
@@ -53,8 +104,8 @@
             <pre id="pa-info-container" class="json-output">No data.</pre>
           </section>
         </div>
-      </div>
+      </main>
     </div>
-    <script src="index.js"></script>
+    <script type="module" src="index.js"></script>
   </body>
 </html>
