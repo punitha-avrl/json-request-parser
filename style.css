@@ -28,7 +28,7 @@ body {
 }
 
 .page-shell {
-  max-width: 1180px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 24px;
 }
@@ -123,7 +123,8 @@ body {
 
 .toggle-button,
 .accordion-toggle,
-.copy-button {
+.copy-button,
+.expand-all-button {
   border: none;
   border-radius: 9999px;
   padding: 10px 16px;
@@ -135,20 +136,23 @@ body {
 }
 
 .toggle-button,
-.accordion-toggle {
+.accordion-toggle,
+.expand-all-button {
   background: #eef2ff;
   color: #3730a3;
 }
 
 .toggle-button:hover,
 .accordion-toggle:hover,
-.copy-button:hover {
+.copy-button:hover,
+.expand-all-button:hover {
   transform: translateY(-1px);
 }
 
 .toggle-button:focus-visible,
 .accordion-toggle:focus-visible,
-.copy-button:focus-visible {
+.copy-button:focus-visible,
+.expand-all-button:focus-visible {
   outline: 3px solid #93c5fd;
   outline-offset: 2px;
 }
@@ -180,6 +184,7 @@ body {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
+  margin: 5px;
   padding: 18px;
   min-height: 120px;
   color: #111827;
@@ -193,6 +198,39 @@ body {
 
 .info-list > div:last-child {
   margin-bottom: 0;
+}
+
+.field-row,
+.stop-field {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 12px;
+  align-items: start;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+
+.field-row:last-child,
+.stop-field:last-child {
+  margin-bottom: 0;
+}
+
+.field-key {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.field-value,
+.stop-field > span:last-child {
+  color: #334155;
+  word-break: break-word;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.field-value {
+  color: #334155;
+  word-break: break-word;
 }
 
 .info-summary {

@@ -5,6 +5,7 @@ const stopWrapper = document.getElementById("stop-info-wrapper");
 const stopToggleButton = document.querySelector(
   '[data-target="stop-info-wrapper"]',
 );
+const expandAllWrapper = document.getElementById("expand-all-wrapper");
 const loadBasicInfoContainer = document.getElementById(
   "load-basic-info-container",
 );
@@ -69,7 +70,11 @@ function createInfoList(container, data, exceptions = []) {
   }
   entries.forEach(([key, value]) => {
     const infoItem = document.createElement("div");
-    infoItem.textContent = `${key}: ${value ?? "-"}`;
+    infoItem.className = "field-row";
+    infoItem.innerHTML = `
+      <span class="field-key">${key}</span>
+      <span class="field-value">${value ?? "-"}</span>
+    `;
     container.appendChild(infoItem);
   });
 }
@@ -322,6 +327,36 @@ document.addEventListener("click", (event) => {
         : "Expand";
     }
   }
+  if (
+    event.target.closest(".expand-all-button") &&
+    event.target.closest(".expand-all-button").dataset.target ==
+      "expand-all-wrapper"
+  ) {
+    const expandablePanels = document.querySelectorAll(".accordion-toggle");
+    const expandAllButton = event.target.closest(".expand-all-button");
+    expandAllButton.classList.toggle("open");
+    if (expandAllButton) {
+      expandAllButton.textContent = expandAllButton.classList.contains("open")
+        ? "Collapse All"
+        : "Expand All";
+    }
+    expandablePanels.forEach((panel) => {
+      console.log(panel);
+      const index = panel.closest(".accordion-summary").dataset.accordionIndex;
+      const targetPanel = document.getElementById(`accordion-panel-${index}`);
+      if (targetPanel) {
+        targetPanel.classList.toggle("open");
+        const toggleText = panel
+          .closest(".accordion-summary")
+          .querySelector(".accordion-toggle");
+        if (toggleText) {
+          toggleText.textContent = targetPanel.classList.contains("open")
+            ? "Collapse"
+            : "Expand";
+        }
+      }
+    });
+  }
 });
 
-// fetchDefaultJson();
+fetchDefaultJson();
